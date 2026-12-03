@@ -18,7 +18,19 @@ int main()
         {'v', {1, 5}} 
     };
     
-    cout << colors[sequence.at(0)].first;
+    int pos = 6;
+    int distance = 0;
+    int d = 0;
+    
+    for(const auto& color : sequence) {
+        d = (pos + colors[color].second) - 6;
+        cout << "(" << pos << " + " << colors[color].second << ") - 6 = " << d << endl;
+        if (d<=0) {d=d+6;}
+        distance += d;
+        cout << "distance " << d << " pos " << pos << endl;
+        pos = colors[color].first;
+    }
+    cout << distance;
     
 	return 0;
 }
