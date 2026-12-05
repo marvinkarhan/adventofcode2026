@@ -26,18 +26,22 @@ int main(int argc, char **argv) {
 
   vector<pair<int, int>> top3(min<size_t>(3, lengths.size()));
 
-  partial_sort_copy(lengths.begin(), lengths.end(), top3.begin(), top3.end(),
-                    [](const auto &a, const auto &b) {
-                      return a.second > b.second;
-                    });
+  // version 1
+  partial_sort_copy(
+      lengths.begin(), lengths.end(), top3.begin(), top3.end(),
+      [](const auto &a, const auto &b) { return a.second > b.second; });
+  // version 2
+  partial_sort_copy(
+      lengths.begin(), lengths.end(), top3.begin(), top3.end(),
+      [](const auto &a, const auto &b) { return a.second < b.second; });
 
   int product = 1;
   for (const auto &pair : top3) {
     cout << pair.first << ": " << pair.second << endl;
-		product *= pair.first;
+    product *= pair.first;
   }
 
-	cout << product << endl;
+  cout << product << endl;
 
   return 0;
 }
