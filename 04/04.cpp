@@ -2,6 +2,8 @@
 #include <iostream>
 #include <vector>
 #include <map>
+#include <string>
+#include "../input.hpp"
 
 using namespace std;
 
@@ -42,9 +44,9 @@ bool getLen(string sequence) {
     return false;
 }
 
-int main()
+int main(int argc, char** argv)
 {
-    string sequence = "??bg?v??";
+    string sequence = readFile(resolveInput(argc, argv, "04"));
     
     getLen(sequence);
     

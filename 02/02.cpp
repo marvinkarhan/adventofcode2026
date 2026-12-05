@@ -1,13 +1,14 @@
 #include <iostream>
 #include <vector>
 #include <map>
+#include <string>
+#include "../input.hpp"
 
 using namespace std;
 
-int main()
+int main(int argc, char** argv)
 {
-    string sequence;
-    cin >> sequence;
+    string sequence = readFile(resolveInput(argc, argv, "02"));
     
     map<char, pair<int, int>> colors = { 
         {'r', {6, 0}}, 

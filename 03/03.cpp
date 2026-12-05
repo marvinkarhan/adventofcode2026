@@ -1,14 +1,16 @@
 #include <iostream>
 #include <vector>
 #include <map>
+#include <string>
+#include "../input.hpp"
 
 using namespace std;
 
-int main()
+int main(int argc, char** argv)
 {
     vector<string> grid;
-    for (std::string row; std::getline(std::cin, row) && !row.empty(); ) {
-        grid.push_back(std::move(row));
+    for (const string& row : readLines(resolveInput(argc, argv, "03"))) {
+        if (!row.empty()) grid.push_back(row);
     }
     cout << "input finished" << endl;
 

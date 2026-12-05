@@ -1,35 +1,17 @@
 #include <iostream>
 #include <vector>
 #include <map>
+#include <string>
+#include "../input.hpp"
 
 using namespace std;
 
-int main()
+int main(int argc, char** argv)
 {
-
-	vector<int> ids= {
-		57,
-		57,
-		55,
-		57,
-		76,
-		78,
-		57,
-		45,
-		43,
-		78,
-		43,
-		76,
-		43,
-		78,
-		57,
-		45,
-		57,
-		76,
-		43,
-		43,
-		76
-	};
+	vector<int> ids;
+	for (const string& line : readLines(resolveInput(argc, argv, "01"))) {
+		if (!line.empty()) ids.push_back(stoi(line));
+	}
 	
 	map<int,int> lengths= {};
 	
