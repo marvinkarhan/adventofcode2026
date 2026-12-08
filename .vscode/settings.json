@@ -1,0 +1,9 @@
+{
+    "files.associations": {
+        "*.dbclient-js": "javascript",
+        "*.pyx": "cython",
+        "*.php": "php",
+        "map": "cpp",
+        "stdexcept": "cpp"
+    }
+}
