@@ -1,54 +1,65 @@
 
+#include "../input.hpp"
 #include <iostream>
-#include <vector>
 #include <map>
 #include <string>
-#include "../input.hpp"
+#include <vector>
 
 using namespace std;
 
-bool getLen(string sequence) {
-    cout << sequence << endl;
-    size_t first = sequence.find_first_not_of('?');
-    size_t last  = sequence.find_last_not_of('?');
-    cout << "first " << first << " last " << last << endl;
-    
-    int index = first;
-    int len = 1;
-    
-    while(first + len < last) {
-        string testSeq = sequence.substr(first, len);
-        cout << "testSeq " << testSeq << endl;
-        size_t i = 0;
-        bool found = true;
-        while (first+len+i < last+1) {
-            char ltest = sequence[first+len+i];
-            char rtest = testSeq[i%len];
-            cout << "ltest " << ltest << " rtest " << rtest << endl;
-            if (ltest == '?' || rtest == '?' || ltest == rtest) {
-                cout << "i++" << endl;
-                i++;
-            } else {
-                found = false;
-                break;
+bool completes(string testSeq, int start, string seq) {
+    int len = testSeq.length();
+    for (int i = start; i < seq.length(); i += len) {
+        for (int j = 0; j < len && i + j < seq.length(); j++) {
+            // cout << "compare " << testSeq[j] << " != " << seq[i + j] << endl;
+            if (seq[i + j] != '?') {
+                if (testSeq[j] == '?') {
+                    testSeq[j] = seq[i + j];
+                } else if (testSeq[j] != seq[i + j]) {
+                    // cout << "compare " << testSeq[j] << " != " << seq[i + j] << endl;
+                    return false;
+                }
             }
-            cout << "i " << i << " len " << len << endl;
         }
-        if (found == true) {
-            cout << "found size: " << len << endl;
-            return true;
-        }
-        len++;
-        cout << "done " << (first + len < last) << endl;
     }
-    return false;
+    return true;
 }
 
-int main(int argc, char** argv)
-{
-    string sequence = readFile(resolveInput(argc, argv, "04"));
-    
-    getLen(sequence);
-    
-	return 0;
+int getLen(string sequence) {
+    // cout << sequence << endl;
+    int first = sequence.find_first_not_of('?');
+    if (first == -1) return 1;
+    int last = sequence.find_last_not_of('?');
+    // cout << "first " << first << " last " << last << endl;
+
+    int len = 1;
+
+    while (first + len - 1 <= last) {
+        // cout << "first+len " << (first + len) << " len " << len << endl;
+        string testSeq = sequence.substr(first, len);
+
+        // cout << "testSeq " << testSeq << endl;
+        if (completes(testSeq, first, sequence)) {
+            return len;
+        }
+        len++;
+    }
+    return 0;
+}
+
+int main(int argc, char **argv) {
+    // vector<string> sequences;
+    string sequence;
+    for (const string &line : readLines(resolveInput(argc, argv, "04"))) {
+        if (!line.empty())
+            // sequences.push_back(line);
+            sequence += line;
+    }
+
+    int sum = 0;
+    // for (auto const &sequence : sequences)
+        sum += getLen(sequence);
+    cout << "sum " << sum << endl;
+
+    return 0;
 }
