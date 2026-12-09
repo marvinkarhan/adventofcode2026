@@ -4,6 +4,8 @@
         "*.pyx": "cython",
         "*.php": "php",
         "map": "cpp",
-        "stdexcept": "cpp"
+        "stdexcept": "cpp",
+        "regex": "cpp",
+        "string": "cpp"
     }
 }
